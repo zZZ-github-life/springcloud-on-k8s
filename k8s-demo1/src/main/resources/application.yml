@@ -1,0 +1,20 @@
+server:
+  port: 18847
+  servlet:
+    context-path: /springTest
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/your_database_name
+    username: postgresql
+    password: postgresql
+    driver-class-name: org.postgresql.Driver
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 打印 SQL 日志（开发用）
