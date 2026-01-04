@@ -12,19 +12,19 @@ import java.util.List;
  */
 @Mapper
 public interface UserMapper {
-    @Select("SELECT * FROM users WHERE id = #{id}")
+    @Select("SELECT * FROM msc_sys.users WHERE id = #{id}")
     User findById(Long id);
 
-    @Select("SELECT * FROM users")
+    @Select("SELECT * FROM msc_sys.users")
     List<User> findAll();
 
-    @Insert("INSERT INTO users(name, email) VALUES(#{name}, #{email})")
+    @Insert("INSERT INTO msc_sys.users(name, email) VALUES(#{name}, #{email})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(User user);
 
-    @Update("UPDATE users SET name = #{name}, email = #{email} WHERE id = #{id}")
+    @Update("UPDATE msc_sys.users SET name = #{name}, email = #{email} WHERE id = #{id}")
     int update(User user);
 
-    @Delete("DELETE FROM users WHERE id = #{id}")
+    @Delete("DELETE FROM msc_sys.users WHERE id = #{id}")
     int deleteById(Long id);
 }
